@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site_name }}</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1 class="site-title">{{ site_title }}</h1>
+        <nav>
+            <a href="./" class="nav-link">首页</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>文章列表</h2>
+        <ul class="post-list">
+            {{ post_list }}
+        </ul>
+    </main>
+
+    <footer>
+        <p>{{ footer_text }}</p>
+    </footer>
+</body>
+</html>

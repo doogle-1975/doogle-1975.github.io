@@ -1,0 +1,169 @@
+/* src/static/css/style.css */
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "DejaVu Sans Mono", "Monaco", monospace, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+}
+
+/* 页面基础样式 */
+body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    line-height: 1.8;
+    color: #2d3748;
+    background-color: #f8f9fa;
+}
+
+/* 头部样式 */
+header {
+    margin-bottom: 40px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 20px;
+}
+
+.site-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 10px;
+}
+
+.nav-link {
+    color: #4a5568;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin-right: 20px;
+}
+
+.nav-link:hover {
+    color: #2b6cb0;
+    text-decoration: underline;
+}
+
+/* 首页文章列表 */
+.post-list {
+    list-style: none;
+    margin: 20px 0 40px;
+}
+
+.post-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.post-link {
+    color: #2b6cb0;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+.post-link:hover {
+    text-decoration: underline;
+}
+
+.post-date {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+/* 文章页样式 */
+.post-content {
+    margin: 30px 0;
+}
+
+.post-content h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #2d3748;
+}
+
+.post-content h2 {
+    font-size: 1.6rem;
+    margin: 30px 0 15px;
+    color: #2d3748;
+    border-left: 4px solid #2b6cb0;
+    padding-left: 10px;
+}
+
+.post-content p {
+    margin: 15px 0;
+    font-size: 1.1rem;
+}
+
+.post-content a {
+    color: #2b6cb0;
+    text-decoration: none;
+}
+
+.post-content a:hover {
+    text-decoration: underline;
+}
+
+.post-content ul {
+    margin: 15px 0 15px 30px;
+}
+
+.post-content li {
+    margin: 8px 0;
+}
+
+.post-meta {
+    color: #718096;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* 页脚样式 */
+footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    color: #718096;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ========== 新增：代码块样式（匹配你的设计风格） ========== */
+/* 代码块容器（```包裹的内容） */
+.post-content pre {
+    background-color: #f8f9fa;  /* 和页面背景一致，更和谐 */
+    border: 1px solid #e2e8f0;  /* 和你的边框风格统一 */
+    border-radius: 6px;         /* 轻微圆角，极简风格 */
+    padding: 20px;              /* 内边距，保证代码可读性 */
+    margin: 20px 0;             /* 上下间距，区分正文 */
+    overflow-x: auto;           /* 代码过长时横向滚动 */
+}
+
+/* 代码块内文字 */
+.post-content code {
+    font-family: "DejaVu Sans Mono", "Monaco", monospace;  /* 保持你的等宽字体 */
+    font-size: 1rem;            /* 匹配正文字体大小 */
+    color: #2d3748;             /* 文字颜色和正文一致 */
+}
+
+/* 行内代码（`xxx` 包裹的内容） */
+.post-content p code,
+.post-content li code {
+    background-color: #f8f9fa;
+    padding: 2px 6px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    color: #2b6cb0;             /* 用你的强调色突出行内代码 */
+}
+
+/* 语法高亮的代码块（可选，增强可读性） */
+.post-content .highlight {
+    background-color: #f8f9fa;
+}
+.post-content .highlight pre {
+    border: none;  /* 避免双重边框 */
+    padding: 0;
+}
