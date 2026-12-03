@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # scripts/build.py
+import hashlib
 import os
 import shutil
 from datetime import date
@@ -37,6 +38,13 @@ def copy_static_files(output_dir):
     shutil.copytree(CONFIG["static_dir"], os.path.join(output_dir, "static"))
     print("✅ 静态资源复制完成")
 
+def read_page_template(name):
+    css = Path(CONFIG["static_dir"]) / "css/style.css"
+    version = hashlib.sha256(css.read_bytes()).hexdigest()[:12]
+    template = read_file(Path(CONFIG["templates_dir"]) / name)
+    return template.replace("{{ stylesheet }}", f"static/css/style.css?v={version}")
+
+
 def site_header(site_root):
     template = read_file(os.path.join(CONFIG["templates_dir"], "header.html"))
     return (template.strip().replace("{{ site_root }}", site_root)
@@ -57,6 +65,7 @@ def post_date(value, field, path):
 # 步骤2：遍历所有Markdown文章，生成文章页 + 收集文章元信息
 def process_all_posts(output_dir, dates):
     all_posts = []  # 存储所有文章的元信息（用于生成首页）
+    post_template = read_page_template("post.html")
     posts_dir = CONFIG["posts_dir"]
 
     # 遍历posts目录下所有.md文件（包括子目录，若有）
@@ -122,7 +131,6 @@ def process_all_posts(output_dir, dates):
                 site_root = "../" * (html_filename.count(os.sep) + 1)
                 
                 # 4. 读取文章模板，替换变量
-                post_template = read_file(os.path.join(CONFIG["templates_dir"], "post.html"))
                 final_html = post_template.replace("{{ site_name }}", CONFIG["site_name"]) \
                                           .replace("{{ header }}", site_header(site_root)) \
                                           .replace("{{ author }}", CONFIG["author"]) \
@@ -171,7 +179,7 @@ def pagination(page, total, site_root):
 
 def generate_index(all_posts, output_dir):
     directory = Path(CONFIG["templates_dir"])
-    template = read_file(directory / "index.html")
+    template = read_page_template("index.html")
     item = read_file(directory / "post-item.html").strip()
     profile = (read_file(directory / "profile.html").strip()
                .replace("{{ github_url }}", escape(CONFIG["github_url"]))
