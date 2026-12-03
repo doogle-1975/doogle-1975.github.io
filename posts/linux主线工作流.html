@@ -3,32 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>linux主线工作流 - doogle-1975</title>
+    <title>为Linux内核贡献 - doogle-1975</title>
+    <script src="../static/js/theme.js"></script>
     <link rel="stylesheet" href="../static/css/style.css">
 </head>
 <body>
-    <header>
-        <h1 class="site-title">Blog of doogle-1975</h1>
-        <nav>
-            <a href="../" class="nav-link">返回首页</a>
-        </nav>
-    </header>
+    <header class="site-header">
+    <a class="site-title" href="../index.html" aria-label="doogle&#x27;s blog 首页">doogle&#x27;s blog</a>
+    <button type="button" class="theme-toggle" hidden>切换到深色</button>
+</header>
 
     <main class="post-content">
-        <h1>linux主线工作流</h1>
-        <div class="post-meta">发布日期：2026-01-20</div>
-        <h2 id="1-linxu">1 linxu相关文档</h2>
-<p>官方文档大全，包含内核主线、驱动等文档：<a href="https://www.kernel.org/doc/">https://www.kernel.org/doc/</a></p>
-<p>内核的中文文档：<a href="https://docs.linuxkernel.org.cn/">https://docs.linuxkernel.org.cn/</a></p>
-<p>关于提交PATCH的文档：<a href="https://www.kernel.org/doc/html/latest/process/submitting-patches.html">submitting-patches.rst</a></p>
-<h3 id="_1">一些相关参考</h3>
-<p>中科大Linux用户协会文档：<a href="https://101.lug.ustc.edu.cn/">https://101.lug.ustc.edu.cn/</a></p>
-<h2 id="2-linux">2 linux主线支持推进的注意事项</h2>
-<p>linux上游需要clock、pinctrl、reset的dt-bindings和驱动的支持，然后再接受dts</p>
+        <h1>为Linux内核贡献</h1>
+        <p class="post-date">发布于 <time datetime="2026-01-17">2026-01-17</time> · 更新于 <time datetime="2026-12-03">2026-12-03</time></p>
+        <nav class="article-toc" aria-label="章节目录"><strong>章节目录</strong><div class="toc">
+<ul>
+<li><a href="#1">1、内核邮件列表</a></li>
+<li><a href="#2linux">2、Linux 相关文档</a></li>
+<li><a href="#3linux">3、Linux 主线支持推进的注意事项</a></li>
+<li><a href="#4">4、内核常用工具的介绍</a></li>
+</ul>
+</div>
+</nav>
+<p>作为一名 Linux 内核学习者，我想从自己熟悉的硬件和驱动入手，参与上游开发。这里记下找邮件列表、读文档、发补丁和跟进 review 时用得上的资料。</p>
+<h2 id="1">1、内核邮件列表</h2>
+<p>想给一块 RISC-V 板子加支持，邮件应该发到哪里？先看改动涉及哪些文件。在内核源码根目录的 <code>MAINTAINERS</code> 里，<code>F:</code> 列出负责的文件或目录，<code>M:</code> 是维护者，<code>R:</code> 是审阅者，<code>L:</code> 是邮件列表。同一份补丁可能涉及几个条目。拿到收件人之后，可以去 lore 看看同类改动最近是怎么讨论的。<a href="https://github.com/torvalds/linux/blob/master/MAINTAINERS">主线 MAINTAINERS</a> · <a href="https://lore.kernel.org/">lore 邮件归档</a></p>
+<ul>
+<li><strong>linux-riscv</strong> 讨论 RISC-V 架构、平台和板级支持。想了解某块板子为什么这样写 DTS，可以从这里搜板名，再沿着邮件线程读各版补丁。<a href="https://lore.kernel.org/linux-riscv/">邮件归档</a> · <a href="https://lists.infradead.org/mailman/listinfo/linux-riscv">订阅入口</a></li>
+<li><strong>devicetree</strong> 讨论设备树和 binding。比如给新时钟控制器增加 <code>compatible</code>，binding 补丁就涉及这个列表。<a href="https://lore.kernel.org/devicetree/">邮件归档</a></li>
+<li><strong>linux-clk</strong> 讨论内核时钟框架和时钟驱动。如果同一组补丁还实现了这个控制器的驱动，记得找时钟子系统的维护者和列表。<a href="https://lore.kernel.org/linux-clk/">邮件归档</a></li>
+<li><strong>netdev</strong> 讨论网络协议栈和网卡驱动。例如网卡驱动在 RISC-V 板上暴露了问题，负责该驱动的网络维护者也需要看到补丁。<a href="https://lore.kernel.org/netdev/">邮件归档</a></li>
+<li><strong>linux-kernel（LKML）</strong> 是内核通用讨论列表，适合查跨子系统的话题。准备发补丁时，仍应按涉及的文件找到具体维护者和子系统列表。<a href="https://lore.kernel.org/lkml/">邮件归档</a></li>
+</ul>
+<h2 id="2linux">2、Linux 相关文档</h2>
+<ul>
+<li><strong>找文档入口</strong>。按主题查阅内核手册可以从总目录开始。如果手上的内核版本与在线文档不同，直接读那一版源码里的 <code>Documentation/</code> 最方便。<a href="https://docs.kernel.org/">内核文档总目录</a> · <a href="https://docs.kernel.org/translations/zh_CN/index.html">官方简体中文译本</a></li>
+<li><strong>准备第一版补丁</strong>。提交指南讲怎样拆补丁、写提交说明和添加签署行。发信前可以对照检查清单，看看相关配置和测试有没有遗漏。<a href="https://docs.kernel.org/process/submitting-patches.html">Submitting patches</a> · <a href="https://docs.kernel.org/process/submit-checklist.html">补丁提交检查清单</a></li>
+<li><strong>确认该跟哪棵树</strong>。开发流程文档解释子系统树、linux-next 和主线的关系。具体到目标分支、测试和发信习惯，再查对应子系统的说明。<a href="https://docs.kernel.org/process/2.Process.html">内核开发周期</a> · <a href="https://docs.kernel.org/process/maintainer-handbooks.html">子系统维护手册</a></li>
+<li><strong>写设备树</strong>。第一次加 binding 时，先读 schema 的写法，看属性和示例怎么验证。准备把 binding、驱动和 DTS 发出去时，再看提交顺序。<a href="https://docs.kernel.org/devicetree/bindings/writing-schema.html">编写 DT schema</a> · <a href="https://docs.kernel.org/devicetree/bindings/submitting-patches.html">提交 DT binding 补丁</a></li>
+</ul>
+<h2 id="3linux">3、Linux 主线支持推进的注意事项</h2>
+<p><strong>先看子系统的节奏。</strong> 主线合并窗口通常在一个正式版发布后开启，持续约两周，到下个版本的 <code>-rc1</code> 结束。维护者在窗口开启前就已经收集、审阅和测试新功能。想赶上某个版本，应提前在对应子系统发起讨论，确认目标分支并给修改留出时间。进入 <code>-rc</code> 阶段后，主线主要接收修复。<a href="https://docs.kernel.org/process/2.Process.html">内核开发周期</a></p>
+<p><strong>一份补丁讲清一件事。</strong> 以板级支持为例，如果一个系列同时涉及 binding、时钟驱动和板级 DTS，就按逻辑拆开。先用 binding 描述新的 <code>compatible</code> 和属性，再给出实现。DTS 可以单独投递，和驱动同发时放在系列末尾。时钟、引脚控制和复位驱动是否已经合入，要和 DTS 自身的依赖分开看。例如 DTS 引用了另一棵树里新增的时钟 ID，就在封面信里链接那组补丁，说清编译依赖。<a href="https://docs.kernel.org/devicetree/bindings/submitting-patches.html">设备树补丁提交规则</a></p>
+<p><strong>把验证结果写具体。</strong> 改了 binding，跑 <code>make dt_binding_check</code> 检查 schema 和示例。改了 RISC-V 的 DTS，可以用 <code>make ARCH=riscv dtbs_check</code> 检查编译后的设备树是否符合 schema。发信时写清测了什么。如果只做了交叉编译，就写编译用的配置。如果在板上测过，再写板型、操作和结果。这样别人接手时知道还需要验证哪一步。<a href="https://docs.kernel.org/devicetree/bindings/writing-schema.html">DT schema 检查说明</a></p>
+<p><strong>让下一轮 review 接得上。</strong> 提交说明写清问题、影响和修改理由，确认符合贡献者声明后用 <code>git commit -s</code> 添加 <code>Signed-off-by</code>。收到意见后，用纯文本在原线程回复，保留相关收件人，在引用的意见下面逐条回应。重发时标上 <code>[PATCH v2]</code>，附前一版的 lore 链接和改动摘要。单个补丁的版本说明可以放在 <code>---</code> 下方，这样合入后提交日志里只留下改动本身的说明。<a href="https://docs.kernel.org/process/submitting-patches.html">补丁提交与回复指南</a></p>
+<h2 id="4">4、内核常用工具的介绍</h2>
+<ul>
+<li><strong>b4</strong> 用来整理邮件里的补丁系列。想在本地试别人发的补丁，复制 lore 线程的 Message-ID，交给 <code>b4 am</code> 就能取回适合 <code>git am</code> 的邮箱文件。自己维护系列时，可以用 <code>b4 prep</code> 管理封面信和版本，再用 <code>b4 send</code> 投递。<a href="https://b4.docs.kernel.org/en/latest/">b4 使用手册</a></li>
+<li><strong>NeoMutt</strong> 是终端邮件客户端。按线程展开一组补丁，就能看出某条意见针对哪一封。回复时只引用正在讨论的几行，保留补丁上下文，长系列也容易跟读。<a href="https://neomutt.org/guide/">NeoMutt 手册</a></li>
+<li><strong>git format-patch 和 git send-email</strong> 适合直接从 Git 发补丁。前者把本地提交导出为邮件文件，后者负责投递。第一次配置时，可以先用 <code>git send-email --dry-run</code> 配合补丁文件检查收件人。<a href="https://git-scm.com/docs/git-format-patch">git format-patch</a> · <a href="https://git-scm.com/docs/git-send-email">git send-email</a></li>
+<li><strong>Sparse</strong> 做静态检查。例如驱动里把 <code>__iomem</code> 指针当作普通内存指针使用，Sparse 可以帮忙发现地址空间不匹配。装好 Sparse 后，在内核构建命令里加 <code>C=1</code> 检查本次重新编译的文件，加 <code>C=2</code> 则检查指定目标涉及的文件，即使它们无需重新编译。<a href="https://docs.kernel.org/dev-tools/sparse.html">Sparse 内核文档</a></li>
+<li><strong>get_maintainer.pl 和 checkpatch.pl</strong> 都随内核源码提供。在源码根目录对同一个补丁运行下面两条命令，第一条列出建议收件人，第二条提示常见风格问题。把输出和实际改动对照一下，再决定发给谁、哪些地方要改。<a href="https://docs.kernel.org/process/submitting-patches.html">补丁提交指南</a></li>
+</ul>
+<div class="highlight"><pre><span></span><code>./scripts/get_maintainer.pl <span class="m">0001</span>-example.patch
+./scripts/checkpatch.pl <span class="m">0001</span>-example.patch
+</code></pre></div>
     </main>
 
     <footer>
-        <p>© 2026 doogle-1975 · 基于Python + Markdown + GitHub Pages构建</p>
+        <a href="../index.html">返回首页</a>
+        <p>© 2026 doogle-1975</p>
     </footer>
 </body>
 </html>

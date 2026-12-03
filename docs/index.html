@@ -3,51 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>doogle-1975</title>
+    <title>doogle's blog</title>
+    <script src="static/js/theme.js"></script>
     <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-    <header>
-        <h1 class="site-title">Blog of doogle-1975</h1>
-        <nav>
-            <a href="./" class="nav-link">首页</a>
-        </nav>
-    </header>
+    <header class="site-header">
+    <a class="site-title" href="index.html" aria-label="doogle&#x27;s blog 首页">doogle&#x27;s blog</a>
+    <button type="button" class="theme-toggle" hidden>切换到深色</button>
+</header>
 
     <main>
+        <section class="profile" aria-labelledby="profile-name">
+    <div class="profile-heading">
+        <h1 id="profile-name">doogle</h1>
+        <a class="profile-github" href="https://github.com/doogle-1975" aria-label="doogle 的 GitHub 主页" title="GitHub 主页">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="static/icons/github.svg#mark"></use>
+            </svg>
+        </a>
+    </div>
+    <p>我是 doogle，主要关注 C/C++、Linux、高性能计算、FPGA、业余无线电。博客主要记录开发和折腾日常。</p>
+</section>
         <h2>文章列表</h2>
         <ul class="post-list">
-
-        <li class="post-item">
-            <a href="posts/eweOS在QEMU中的安装.html" class="post-link">eweOS在QEMU中的安装</a>
-            <span class="post-date">2026-01-24</span>
-        </li>
-
-        <li class="post-item">
-            <a href="posts/linux主线工作流.html" class="post-link">linux主线工作流</a>
-            <span class="post-date">2026-01-20</span>
-        </li>
-
-        <li class="post-item">
-            <a href="posts/git常用操作汇总.html" class="post-link">git常用操作汇总</a>
-            <span class="post-date">2026-01-18</span>
-        </li>
-
-        <li class="post-item">
-            <a href="posts/Linux_upstream.html" class="post-link">为Linux内核贡献</a>
-            <span class="post-date">2026-01-17</span>
-        </li>
-
-        <li class="post-item">
-            <a href="posts/个人介绍.html" class="post-link">个人介绍</a>
-            <span class="post-date">2026-01-16</span>
-        </li>
-
+            <li class="post-item">
+    <a href="posts/eweOS%E5%9C%A8QEMU%E4%B8%AD%E7%9A%84%E5%AE%89%E8%A3%85.html" class="post-link">eweOS在QEMU中的安装</a>
+    <span class="post-date"><time datetime="2026-01-24">2026-01-24</time> · 更新于 <time datetime="2026-01-24">2026-01-24</time> · 316 words</span>
+</li>
+<li class="post-item">
+    <a href="posts/git%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E6%B1%87%E6%80%BB.html" class="post-link">git常用操作汇总</a>
+    <span class="post-date"><time datetime="2026-01-18">2026-01-18</time> · 更新于 <time datetime="2026-12-03">2026-12-03</time> · 1965 words</span>
+</li>
+<li class="post-item">
+    <a href="posts/Linux_upstream.html" class="post-link">为Linux内核贡献</a>
+    <span class="post-date"><time datetime="2026-01-17">2026-01-17</time> · 更新于 <time datetime="2026-12-03">2026-12-03</time> · 1591 words</span>
+</li>
+<li class="post-item">
+    <a href="posts/%E4%B8%AA%E4%BA%BA%E4%BB%8B%E7%BB%8D.html" class="post-link">个人介绍</a>
+    <span class="post-date"><time datetime="2026-01-16">2026-01-16</time> · 更新于 <time datetime="2026-01-16">2026-01-16</time> · 23 words</span>
+</li>
         </ul>
+
     </main>
 
     <footer>
-        <p>© 2026 doogle-1975 · 基于Python + Markdown + GitHub Pages构建</p>
+        <p>© 2026 doogle-1975</p>
     </footer>
 </body>
 </html>

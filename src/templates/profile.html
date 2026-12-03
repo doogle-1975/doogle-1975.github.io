@@ -1,0 +1,11 @@
+<section class="profile" aria-labelledby="profile-name">
+    <div class="profile-heading">
+        <h1 id="profile-name">{{ profile_name }}</h1>
+        <a class="profile-github" href="{{ github_url }}" aria-label="{{ profile_name }} 的 GitHub 主页" title="GitHub 主页">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="static/icons/github.svg#mark"></use>
+            </svg>
+        </a>
+    </div>
+    <p>{{ profile_intro }}</p>
+</section>
