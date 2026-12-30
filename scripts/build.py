@@ -47,7 +47,7 @@ def asset_url(path):
 def read_page_template(name):
     template = read_file(Path(CONFIG["templates_dir"]) / name)
     return (template.replace("{{ stylesheet }}", asset_url("css/style.css"))
-            .replace("{{ favicon }}", asset_url("icons/favicon-512.png")))
+            .replace("{{ favicon }}", asset_url("icons/favicon.svg")))
 
 
 def site_header(site_root):
