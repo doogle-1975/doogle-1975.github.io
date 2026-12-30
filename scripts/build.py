@@ -38,11 +38,16 @@ def copy_static_files(output_dir):
     shutil.copytree(CONFIG["static_dir"], os.path.join(output_dir, "static"))
     print("✅ 静态资源复制完成")
 
+def asset_url(path):
+    asset = Path(CONFIG["static_dir"]) / path
+    version = hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
+    return f"static/{path}?v={version}"
+
+
 def read_page_template(name):
-    css = Path(CONFIG["static_dir"]) / "css/style.css"
-    version = hashlib.sha256(css.read_bytes()).hexdigest()[:12]
     template = read_file(Path(CONFIG["templates_dir"]) / name)
-    return template.replace("{{ stylesheet }}", f"static/css/style.css?v={version}")
+    return (template.replace("{{ stylesheet }}", asset_url("css/style.css"))
+            .replace("{{ favicon }}", asset_url("icons/favicon-512.png")))
 
 
 def site_header(site_root):
